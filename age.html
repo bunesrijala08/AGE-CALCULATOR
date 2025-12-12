@@ -1,0 +1,50 @@
+<html lang="en">
+<head>
+    <title>AGE CALCULATOR</title>
+    <link rel="stylesheet" href="agecal.css" alt="cssofpage">
+</head>
+<body>
+    <div id="container">
+        <h1>AGE CALCULATOR</h1>
+        <form id="ageForm">
+            <label for="dob">Enter date of birth:</label>
+            <input type="date" name="dob" id="dob" required>
+
+            <button type="button" onclick="agecal()">CHECK AGE</button>
+            <p id="result" > </p>
+        </form>
+    </div>
+
+<script> 
+    function agecal(){
+    var dob = document.getElementById("dob").value;
+    if(dob==""){
+        alert("Please enter your date of birth");
+    } else {
+        var birth = new Date(dob);
+        var today = new Date();
+
+        var years = today.getFullYear() - birth.getFullYear();
+        var months = today.getMonth() - birth.getMonth();
+        var days = today.getDate() - birth.getDate();
+
+        //if the birthday hasn't occured yet this year
+        if(days < 0){
+            months = months - 1;
+            days = days + 30; 
+        }
+        if(months < 0){
+            years = years - 1;
+            months = months + 12;
+        }
+
+        document.getElementById("result").innerHTML = 
+            "Your Age is: " + years + " years, " + months + " months, " + days + " days";
+    }
+}
+</script>
+</body>
+<footer id="footer">
+    &copy; 2025 SRIJALA SHRESHTA. All rights reserved.
+</footer>
+</html>
